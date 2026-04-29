@@ -1,0 +1,100 @@
+/* main */
+
+/*  ==================================
+-----------------PROFIL------------------
+=======================================  */
+.profile {
+  @include gradient_text;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  & h2 {
+    font-size: 2rem;
+  }
+}
+
+/* ==================================
+  ----------------VALUE-----------------
+  =======================================  */
+.value {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+
+  & .btn-group {
+    background-color: #300461;
+    border-radius: 50px;
+    padding: 6px;
+    gap: 4px;
+  }
+
+  & .btn-value {
+    padding: 0.6rem 2.5rem;
+    background-color: transparent;
+    border: none;
+    border-radius: 50px;
+    color: #faead6;
+    font-weight: 500;
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      transform 0.2s;
+
+    &:hover {
+      background-color: #b784cc;
+      opacity: 0.6;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    &.active {
+      background-color: #b784cc;
+      color: white;
+    }
+  }
+  & .box {
+    background-image: url(../img/degrade_banniere.png);
+    background-size: cover;
+    background-position: center;
+    padding: clamp(2rem, 5vw, 5rem) clamp(2rem, 8vw, 6rem);
+    color: #300461;
+    max-width: 1200px;
+    width: min(80%, 900px);
+    min-height: clamp(150px, 25vh, 350px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 1rem;
+    gap: 1rem;
+  }
+}
+
+/* =====================================
+  -----------------PROJETS----------------
+  ======================================= */
+/* .project {
+  grid-template-columns: reapeat(auto-fill, minmax(200px, 1fr));
+} */
+
+.card {
+  background-image: url(../img/degrade_banniere.png);
+  background-size: cover;
+  border: solid 1px rgb(211, 104, 11);
+}
+
+/* =====================================
+---------------CONTACT----------------
+======================================= */
+.contact-form {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.contact-form {
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+}
