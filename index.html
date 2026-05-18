@@ -3,7 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
+    <title>Nelly - Développeuse Web Junior</title>
+    <meta
+      name="description"
+      content="Portfolio de Nelly, développeuse web junior spécialisée en création d'interfaces modernes et performantes."
+    />
     <link rel="stylesheet" href="css/style.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,17 +26,16 @@
     ></script>
   </head>
 
-  <body>
+  <body class="overflow-x-hidden">
     <header>
       <!-- ==================================
       --------------NAVBAR-------------------
       ======================================= -->
-      <!-- test -->
       <nav
         class="navbar navbar-expand-lg bg-body-tertiary justify-content-center px-3 fixed-top"
       >
         <div class="container-fluid text-light">
-          <a class="navbar-brand" href="#"
+          <a class="navbar-brand" href="#hero"
             ><img
               src="/img/logo.png"
               alt="Logo"
@@ -61,12 +64,12 @@
           </button>
           <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
             <div class="navbar-nav ms-auto">
-              <a class="nav-link fw-bold" aria-current="page" href="#"
+              <a class="nav-link fw-bold" aria-current="page" href="#profile"
                 >Profil</a
               >
-              <a class="nav-link fw-bold" href="#">Projets</a>
-              <a class="nav-link fw-bold" href="#">Compétences</a>
-              <a class="nav-link fw-bold" href="#">Contact</a>
+              <a class="nav-link fw-bold" href="#project">Projets</a>
+              <a class="nav-link fw-bold" href="#skill">Compétences</a>
+              <a class="nav-link fw-bold" href="#contact">Contact</a>
             </div>
           </div>
         </div>
@@ -75,7 +78,7 @@
       <!-- ==================================
       -----------------HERO------------------
       ======================================= -->
-      <div class="row vh-100 align-items-center">
+      <div class="row vh-100 align-items-center mx-0s" id="hero">
         <div
           class="header-content d-flex flex-column justify-content-between align-items-start text-start col ms-5 ps-5"
         >
@@ -84,12 +87,14 @@
             <div class="badge bg-success rounded-5">Disponible</div>
           </div>
           <p class="fst-italic h4 my-md-4">
-            Je concoit et développe des experiences web performantes et
+            Je concois et développe des expériences web performantes et
             intuitives
           </p>
-          <button class="btn btn-primary rounded-4 mt-3" type="button">
-            Contactez moi →
-          </button>
+          <!-- <button class="btn btn-primary rounded-4 mt-3" type="button"> -->
+          <a href="#contact" class="btn btn-primary rounded-4 mt-3"
+            >Contactez moi →</a
+          >
+          <!-- </button> -->
         </div>
         <div
           class="header-content2 col-12 col-lg-6 d-flex flex-column justify-content-between align-items-center text-center col p-5"
@@ -110,36 +115,31 @@
       ======================================= -->
       <section
         class="container profile vh-100 d-flex flex-column justify-content-center align-items-center text-center px-5 py-5"
+        id="profile"
       >
         <h2>Faisons connaissance :)</h2>
         <img
-          src="/img/photo-de-nelly.png"
+          src="/img/profil.webp"
           alt="photo_de_nelly"
-          class="rounded-3 my-4"
-          width="150"
+          class="img-fluid rounded-3 my-4"
           height="auto"
         />
-        <div class="col-10">
-          <p>
-            20 ans dans le commerce. Des centaines de clients, des dizaines de
+        <div class="profile__description col-10">
+          <p class="fw-bold">
+            20 ans dans le commerce, des centaines de clients, des dizaines de
             collègues, des milliers de décisions à prendre vite et bien. J'ai
             adoré ça — et puis j'ai voulu autre chose.
           </p>
-          <p>
-            Apprendre à coder, c'était un pari sur moi-même. Passer des nuits à
-            debugger, sentir la satisfaction d'une page qui s'affiche enfin
-            correctement, comprendre que la logique du code ressemble
-            étrangement à la logique du terrain — tout ça m'a confirmé que
-            j'avais fait le bon choix.
+
+          <p class="fw-bold">
+            Aujourd'hui, je construis des interfaces qui ont du sens, des
+            applications qui répondent à de vrais besoins. Parce que j'ai été de
+            l'autre côté du comptoir, je sais ce que "facile à utiliser" veut
+            vraiment dire.
           </p>
-          <p>
-            Je construis des interfaces qui ont du sens, des applications qui
-            répondent à de vrais besoins. Parce que j'ai été de l'autre côté du
-            comptoir, je sais ce que "facile à utiliser" veut vraiment dire.
+          <p class="fw-bold">
+            La preuve concrète que se réinventer, c'est possible.
           </p>
-          <p>La preuve concrète que se réinventer, c'est possible.</p>
-          <br />
-          <p>Bienvenue sur mon portfolio</p>
         </div>
       </section>
 
@@ -168,7 +168,7 @@
             Un projet à développer ou une mission freelance ? Discutons de vos
             besoins
           </p>
-          <h2>N'ayez pas peur d'être original</h2>
+          <h2>Créons ensemble</h2>
         </div>
       </section>
 
@@ -178,108 +178,77 @@
 
       <section
         class="container value vh-100 d-flex flex-column justify-content-center align-items-center gap-5 px-5"
+        id="project"
       >
-        <div class="project mt-5">
-          <h2>Mes réalisations</h2>
-        </div>
-        <div class="card-bloc d-inline flex-wrap">
-          <div class="card mb-3" style="max-width: 540px">
-            <div class="row g-0">
-              <div class="col-md-4">
+        <h2>Mes projets</h2>
+        <div
+          id="carouselExampleControls"
+          class="carousel slide w-100"
+          data-bs-ride="carousel"
+        >
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="card mx-auto" style="max-width: 600px">
                 <img
-                  src="/img/projet1.webp"
-                  class="img-fluid rounded-start mt-2 ms-2 rounded-3"
-                  alt="image_projet1"
+                  src="/img/projet1.png"
+                  class="card-img-top rounded-3"
+                  alt="projet 1"
                 />
-              </div>
-              <div class="col-md-8">
-                <div class="card-body">
+                <div class="card-body text-center">
                   <h5 class="card-title">Projet 1</h5>
-                  <p class="card-text">
-                    This is a wider card with supporting text below as a natural
-                    lead-in to additional content. This content is a little bit
-                    longer.
-                  </p>
-                  <button
-                    class="btn btn-primary rounded-4 my-3 float-end"
-                    type="button"
-                  >
-                    En savoir +
-                  </button>
-                  <p class="card-text">
-                    <small class="text-body-secondary"
-                      >Last updated 3 mins ago</small
-                    >
-                  </p>
+                  <p class="card-text">Description du projet 1</p>
+                  <a href="#" class="btn btn-primary">En savoir +</a>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="card mx-auto" style="max-width: 600px">
+                <img
+                  src="/img/projet2.png"
+                  class="card-img-top rounded-3"
+                  alt="projet 2"
+                />
+                <div class="card-body text-center">
+                  <h5 class="card-title">Projet 2</h5>
+                  <p class="card-text">Description du projet 2</p>
+                  <a href="#" class="btn btn-primary">En savoir +</a>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="card mx-auto" style="max-width: 600px">
+                <img
+                  src="/img/projet3.png"
+                  class="card-img-top rounded-3"
+                  alt="projet 3"
+                />
+                <div class="card-body text-center">
+                  <h5 class="card-title">Projet 3</h5>
+                  <p class="card-text">Description du projet 3</p>
+                  <a href="#" class="btn btn-primary">En savoir +</a>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="card mb-3" style="max-width: 540px">
-            <div class="row g-0">
-              <div class="col-md-4">
-                <img
-                  src="/img/projet2.webp"
-                  class="img-fluid rounded-start mt-2 ms-2 rounded-3"
-                  alt="..."
-                />
-              </div>
-              <div class="col-md-8">
-                <div class="card-body">
-                  <h5 class="card-title">Projet 2</h5>
-                  <p class="card-text">
-                    This is a wider card with supporting text below as a natural
-                    lead-in to additional content. This content is a little bit
-                    longer.
-                  </p>
-                  <button
-                    class="btn btn-primary rounded-4 my-3 float-end"
-                    type="button"
-                  >
-                    En savoir +
-                  </button>
-                  <p class="card-text">
-                    <small class="text-body-secondary"
-                      >Last updated 5 days ago</small
-                    >
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card mb-3" style="max-width: 540px">
-            <div class="row g-0">
-              <div class="col-md-4">
-                <img
-                  src="/img/projet3.webp"
-                  class="img-fluid rounded-start mt-2 ms-2 rounded-3"
-                  alt="..."
-                />
-              </div>
-              <div class="col-md-8">
-                <div class="card-body">
-                  <h5 class="card-title">Projet 3</h5>
-                  <p class="card-text">
-                    This is a wider card with supporting text below as a natural
-                    lead-in to additional content. This content is a little bit
-                    longer.
-                  </p>
-                  <button
-                    class="btn btn-primary rounded-4 my-3 float-end"
-                    type="button"
-                  >
-                    En savoir +
-                  </button>
-                  <p class="card-text">
-                    <small class="text-body-secondary"
-                      >Last updated 3 month ago</small
-                    >
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#carouselExampleControls"
+            data-bs-slide="prev"
+          >
+            <span class="carousel-control-prev-icon"></span>
+            <span class="visually-hidden">Précédent</span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#carouselExampleControls"
+            data-bs-slide="next"
+          >
+            <span class="carousel-control-next-icon"></span>
+            <span class="visually-hidden">Suivant</span>
+          </button>
         </div>
       </section>
 
@@ -289,6 +258,7 @@
 
       <section
         class="container value vh-100 d-flex flex-column justify-content-center align-items-center gap-5 px-5"
+        id="skill"
       >
         <h2>Mes compétences</h2>
         <div class="btn-group mt-5" role="group" aria-label="Basic example">
@@ -301,7 +271,7 @@
         </div>
 
         <div
-          class="box rounded-4 text-center d-inline-block flex-wrap justify-content-between"
+          class="stacks box rounded-4 text-center d-inline-block flex-wrap justify-content-between"
         >
           <img src="/img/html.svg" alt="html" class="mx-5" />
           <img src="/img/css.svg" alt="css" class="mx-5" />
@@ -309,18 +279,56 @@
           <img src="/img/figma.svg" alt="figma" class="mx-5" />
           <img src="/img/php-48.png" alt="php" class="mx-5" />
         </div>
+
+        <!-- 2ème card -->
+
+        <!--  <div
+          class="skills box rounded-4 text-center d-inline-block flex-wrap justify-content-between"
+        >
+          <img src="/img/idée.svg" alt="idee" class="mx-5" />
+          <img src="/img/puzzl.svg" alt="puzzle" class="mx-5" />
+          <img src="/img/teamwork.svg" alt="teamwork" class="mx-5" />
+          <img src="/img/communication.svg" alt="communication" class="mx-5" />
+          <img src="/img/passion.svg" alt="passion" class="mx-5" />
+        </div> -->
       </section>
 
       <!-- ==================================
       -----------------PARCOURS---------------
       ======================================= -->
-      <section class="container vh-100 text-center mb-5">
-        <h2>Mon parcours</h2>
-        <div class="scool align-items-center">
-          <p>AFPA</p>
-          <p>ecole 3</p>
-          <p>ecole 2</p>
-          <p>ecole 1</p>
+      <section
+        class="container parcours vh-100 d-flex flex-column justify-content-center align-items-center text-center py-5"
+        id="parcours"
+      >
+        <h2 class="mb-5">Mon parcours</h2>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <p class="tl-date">2026 – En cours</p>
+            <p class="tl-title">AFPA — Développeuse Web &amp; Web Mobile</p>
+            <p class="tl-sub">
+              Formation diplômante, titre professionnel niveau 5
+            </p>
+            <span class="tl-tag">HTML · CSS · JS · PHP · React</span>
+          </div>
+
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <p class="tl-date">2008 - 2025</p>
+            <p class="tl-title">Parcours Commerce</p>
+            <p class="tl-sub">
+              20 ans d'expérience terrain, management, relation client
+            </p>
+            <span class="tl-tag">Leadership · Adaptabilité</span>
+          </div>
+
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <p class="tl-date">2005</p>
+            <p class="tl-title">ISEG</p>
+            <p class="tl-sub">Licence de Finance</p>
+          </div>
         </div>
       </section>
       <!-- =====================================
@@ -329,6 +337,7 @@
 
       <section
         class="container contact vh-100 text-center d-flex flex-column justify-content-center align-items-center"
+        id="contact"
       >
         <h2 class="my-5">Contact</h2>
 
@@ -341,7 +350,7 @@
             <div
               class="contact-left col-10 col-md-5 d-flex flex-column gap-3 text-start"
             >
-              <div>
+              <div class="field">
                 <label for="name" class="form-label">Nom</label>
                 <input
                   type="text"
@@ -370,12 +379,12 @@
                 id="msg"
                 name="user_message"
                 class="form-control rounded-3"
-                rows="12"
+                rows="5"
               ></textarea>
             </div>
 
             <div class="col-8 text-center">
-              <button type="submit" class="btn btn-primary rounded-4 px-5">
+              <button type="submit" class="btn btn-primary rounded-4 mt-5 px-5">
                 Envoyer →
               </button>
             </div>
@@ -383,5 +392,35 @@
         </div>
       </section>
     </main>
+    <footer class="flex mx-5">
+      <p class="d-inline">Tout droits reservés</p>
+      <p class="d-inline float-end">@nelly-fabre.fr</p>
+    </footer>
+    <script>
+      // Timeline — rejoue à chaque passage dans le viewport
+      const tlItems = document.querySelectorAll(".tl-item");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              // Délai échelonné pour chaque item
+              const index = [...tlItems].indexOf(entry.target);
+              setTimeout(() => {
+                entry.target.classList.add("visible");
+              }, index * 150);
+            } else {
+              // Retire la classe quand l'élément quitte le viewport → reset pour la prochaine fois
+              entry.target.classList.remove("visible");
+            }
+          });
+        },
+        {
+          threshold: 0.2,
+        },
+      );
+
+      tlItems.forEach((item) => observer.observe(item));
+    </script>
   </body>
 </html>

@@ -2,7 +2,7 @@ $font-family-primary: "Roboto", sans-serif;
 
 @mixin gradient_text {
   display: inline-block;
-  background: linear-gradient(to bottom right, #f5ede5 40%, #c8935e 80%);
+  background: linear-gradient(to bottom right, #f5ede5 80%, #f5ede5 20%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -11,23 +11,29 @@ $font-family-primary: "Roboto", sans-serif;
 body {
   font-family: $font-family-primary;
   color: linear-gradient;
+  font-size: clamp(0.9rem, 2.5vw, 1.25rem);
+  padding-top: 70px;
 }
 
 body {
-  background-image:
+  /*  background-image:
     linear-gradient(hsl(269, 59%, 17%, 0.5), hsla(266, 63%, 32%, 0.5)),
     url(../img/texture_fond.jpg);
+  background-size: cover; */
+  background-color: #ff9d00;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 1600 800'%3E%3Cg stroke='%23000' stroke-width='82.1' stroke-opacity='0.05' %3E%3Ccircle fill='%23ff9d00' cx='0' cy='0' r='1800'/%3E%3Ccircle fill='%23fd8e14' cx='0' cy='0' r='1700'/%3E%3Ccircle fill='%23fa7f21' cx='0' cy='0' r='1600'/%3E%3Ccircle fill='%23f5702a' cx='0' cy='0' r='1500'/%3E%3Ccircle fill='%23ef6132' cx='0' cy='0' r='1400'/%3E%3Ccircle fill='%23e75338' cx='0' cy='0' r='1300'/%3E%3Ccircle fill='%23de453e' cx='0' cy='0' r='1200'/%3E%3Ccircle fill='%23d43843' cx='0' cy='0' r='1100'/%3E%3Ccircle fill='%23c82b47' cx='0' cy='0' r='1000'/%3E%3Ccircle fill='%23bc1f4b' cx='0' cy='0' r='900'/%3E%3Ccircle fill='%23af124e' cx='0' cy='0' r='800'/%3E%3Ccircle fill='%23a10550' cx='0' cy='0' r='700'/%3E%3Ccircle fill='%23920051' cx='0' cy='0' r='600'/%3E%3Ccircle fill='%23830051' cx='0' cy='0' r='500'/%3E%3Ccircle fill='%23730050' cx='0' cy='0' r='400'/%3E%3Ccircle fill='%2363004e' cx='0' cy='0' r='300'/%3E%3Ccircle fill='%2352004c' cx='0' cy='0' r='200'/%3E%3Ccircle fill='%23420048' cx='0' cy='0' r='100'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment: fixed;
   background-size: cover;
   color: #faead6;
 }
 
 header {
   font-family: "Roboto", sans-serif;
-  height: 100dvh;
+  /* height: 100dvh; */
   display: flex;
   flex-direction: column;
   & nav {
-    background: linear-gradient(#b09ec4 0%, #f5ede5 50%);
+    background: linear-gradient(#90374f 0%, #f5ede5 50%);
     background-color: #15022a;
     color: #b09ec4;
     & .img_name {
@@ -61,17 +67,17 @@ header {
   padding: 10%;
 }
 .btn-primary {
-  background-color: #b784cc;
-  border-color: #b784cc;
+  background-color: #ef9e42;
+  border-color: #ef9e42;
 
   &:hover {
-    background-color: darken(#b784cc, 10%);
-    border-color: darken(#b784cc, 10%);
+    background-color: darken(#e9507b, 10%);
   }
 }
 .logo-big {
-  background: linear-gradient(#b09ec4 0%, #f5ede5 50%);
+  background: linear-gradient(45deg, #edc18f, rgb(245, 217, 189), #e84574);
   & img {
-    max-width: 300px;
+    width: clamp(100px, 20vw, 300px);
+    height: auto;
   }
 }
