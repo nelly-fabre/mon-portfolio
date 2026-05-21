@@ -1,83 +1,426 @@
-$font-family-primary: "Roboto", sans-serif;
-
-@mixin gradient_text {
-  display: inline-block;
-  background: linear-gradient(to bottom right, #f5ede5 80%, #f5ede5 20%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-body {
-  font-family: $font-family-primary;
-  color: linear-gradient;
-  font-size: clamp(0.9rem, 2.5vw, 1.25rem);
-  padding-top: 70px;
-}
-
-body {
-  /*  background-image:
-    linear-gradient(hsl(269, 59%, 17%, 0.5), hsla(266, 63%, 32%, 0.5)),
-    url(../img/texture_fond.jpg);
-  background-size: cover; */
-  background-color: #ff9d00;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 1600 800'%3E%3Cg stroke='%23000' stroke-width='82.1' stroke-opacity='0.05' %3E%3Ccircle fill='%23ff9d00' cx='0' cy='0' r='1800'/%3E%3Ccircle fill='%23fd8e14' cx='0' cy='0' r='1700'/%3E%3Ccircle fill='%23fa7f21' cx='0' cy='0' r='1600'/%3E%3Ccircle fill='%23f5702a' cx='0' cy='0' r='1500'/%3E%3Ccircle fill='%23ef6132' cx='0' cy='0' r='1400'/%3E%3Ccircle fill='%23e75338' cx='0' cy='0' r='1300'/%3E%3Ccircle fill='%23de453e' cx='0' cy='0' r='1200'/%3E%3Ccircle fill='%23d43843' cx='0' cy='0' r='1100'/%3E%3Ccircle fill='%23c82b47' cx='0' cy='0' r='1000'/%3E%3Ccircle fill='%23bc1f4b' cx='0' cy='0' r='900'/%3E%3Ccircle fill='%23af124e' cx='0' cy='0' r='800'/%3E%3Ccircle fill='%23a10550' cx='0' cy='0' r='700'/%3E%3Ccircle fill='%23920051' cx='0' cy='0' r='600'/%3E%3Ccircle fill='%23830051' cx='0' cy='0' r='500'/%3E%3Ccircle fill='%23730050' cx='0' cy='0' r='400'/%3E%3Ccircle fill='%2363004e' cx='0' cy='0' r='300'/%3E%3Ccircle fill='%2352004c' cx='0' cy='0' r='200'/%3E%3Ccircle fill='%23420048' cx='0' cy='0' r='100'/%3E%3C/g%3E%3C/svg%3E");
-  background-attachment: fixed;
-  background-size: cover;
-  color: #faead6;
-}
-
-header {
-  font-family: "Roboto", sans-serif;
-  /* height: 100dvh; */
+// ============================================================
+//  NAVBAR
+// ============================================================
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  background: var(--ink);
+  border-bottom: 3px solid var(--red);
+  padding: 0 var(--section-px);
   display: flex;
-  flex-direction: column;
-  & nav {
-    background: linear-gradient(#90374f 0%, #f5ede5 50%);
-    background-color: #15022a;
-    color: #b09ec4;
-    & .img_name {
-      max-width: 250px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: background 0.3s ease;
+
+  // Légèrement plus opaque après scroll (classe ajoutée par JS)
+  &.scrolled {
+    background: rgba(26, 26, 26, 0.97);
+    backdrop-filter: blur(8px);
+  }
+}
+
+// ── Brand / logo ──────────────────────────────────────────
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+  min-width: 0; // permet le tronquage si nécessaire
+}
+
+.navbar__logo {
+  height: 22px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  flex-shrink: 0;
+}
+
+.navbar__logo-name {
+  height: 16px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  flex-shrink: 0;
+
+  // Cache le nom sur très petit écran
+  @media (max-width: 360px) {
+    display: none;
+  }
+}
+
+.navbar__tagline {
+  font-family: var(--ff-italic);
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--red);
+  letter-spacing: 0.04em;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  padding-left: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  // Masqué sur mobile, visible à partir de 640px
+  display: none;
+
+  @media (min-width: 640px) {
+    display: block;
+  }
+}
+
+// ── Liens de navigation ───────────────────────────────────
+.navbar__links {
+  display: flex;
+  align-items: stretch;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: var(--nav-h);
+
+  li {
+    display: flex;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    padding: 0 clamp(0.5rem, 1.8vw, 1.1rem);
+    font-family: var(--ff-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    transition:
+      color 0.2s ease,
+      background 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--white);
+      background: rgba(192, 57, 43, 0.28);
+      outline: none;
+    }
+  }
+
+  li:first-child a {
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+  }
+}
+
+// ── Burger (mobile) ───────────────────────────────────────
+.navbar__burger {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  color: var(--white);
+  font-size: 1.5rem;
+  padding: 4px 8px;
+  cursor: pointer;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+}
+
+.value-band__text,
+.value-band__title,
+#value-btn {
+  transition: opacity 0.25s ease;
+}
+
+// ── Responsive — menu mobile ──────────────────────────────
+@media (max-width: 767px) {
+  .navbar__burger {
+    display: block;
+  }
+
+  .navbar__links {
+    // Masqué par défaut — déplié avec .open
+    display: none;
+    position: absolute;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    height: auto;
+    flex-direction: column;
+    background: var(--ink);
+    border-bottom: 3px solid var(--red);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+
+    &.open {
+      display: flex;
+    }
+
+    li {
+      width: 100%;
+    }
+
+    a {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      font-size: 0.8rem;
+      border-right: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    li:first-child a {
+      border-left: none;
     }
   }
 }
-.nav-link {
-  transition:
-    background-color 0.5s,
-    transform 0.3s,
-    box-shadow 0.4s;
-  &:hover {
-    color: rgb(255, 123, 0) !important;
+
+// ============================================================
+//  HERO — couverture de magazine
+// ============================================================
+.hero {
+  margin-top: calc(-1 * var(--nav-h));
+  padding-top: var(--nav-h);
+  min-height: 100vh;
+  background: var(--cream);
+  display: grid;
+  grid-template-columns: 2fr 1fr; // ← était 1fr 1fr, maintenant 2/3 - 1/3
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 66.666%; // ← s'aligne sur la nouvelle proportion
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--red);
+    transform: translateX(-50%);
+    z-index: 0;
   }
 }
 
-/* ======================================
-  -----------------HERO------------------
-   ======================================= */
-.header-content {
-  flex: 1;
+// ── Colonne gauche : texte ────────────────────────────────
+.hero__left {
   display: flex;
-  min-height: 50dvh;
-  padding: 10%;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.8rem, 2vw, 1.4rem);
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.5rem)
+    clamp(2rem, 5vw, 4.5rem) clamp(2rem, 7vw, 5.5rem);
+  position: relative;
+  z-index: 1;
 }
-.header-content2 {
-  flex: 1;
-  display: flex;
-  min-height: 50dvh;
-  padding: 10%;
-}
-.btn-primary {
-  background-color: #ef9e42;
-  border-color: #ef9e42;
 
-  &:hover {
-    background-color: darken(#e9507b, 10%);
+.hero__issue {
+  font-family: var(--ff-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    background: var(--red);
+    flex-shrink: 0;
   }
 }
-.logo-big {
-  background: linear-gradient(45deg, #edc18f, rgb(245, 217, 189), #e84574);
-  & img {
-    width: clamp(100px, 20vw, 300px);
-    height: auto;
+
+.hero__title {
+  font-family: var(--ff-display);
+  font-size: clamp(2.4rem, 5.5vw, 5.2rem);
+  font-weight: 900;
+  line-height: 0.95;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+
+  em {
+    font-style: italic;
+    color: var(--red);
+  }
+}
+
+.hero__rule {
+  width: 56px;
+  height: 3px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.hero__tagline {
+  font-family: var(--ff-italic);
+  font-style: italic;
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  color: var(--ink-soft);
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ff-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: 0.45rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  width: fit-content;
+}
+
+.hero__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #27ae60;
+  animation: dot-pulse 1.8s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+// ── Colonne droite : photo ────────────────────────────────
+.hero__right {
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 4vw, 3rem);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero__bg-number {
+  position: absolute;
+  top: -5%;
+  right: -2%;
+  font-family: var(--ff-display);
+  font-weight: 900;
+  font-size: clamp(8rem, 18vw, 16rem);
+  color: rgba(255, 255, 255, 0.04);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  letter-spacing: -0.05em;
+}
+
+.hero__photo {
+  width: clamp(160px, 32vw, 320px);
+  height: auto;
+  border-radius: 3px;
+  filter: grayscale(15%) contrast(1.05);
+  position: relative;
+  z-index: 1;
+  box-shadow: -6px 8px 28px rgba(0, 0, 0, 0.45);
+  transition: filter 0.4s ease;
+
+  &:hover {
+    filter: grayscale(0%) contrast(1);
+  }
+}
+
+.hero__caption {
+  font-family: var(--ff-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.38);
+  margin-top: 1.2rem;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+
+  strong {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--red);
+    letter-spacing: 0.06em;
+    margin-bottom: 2px;
+  }
+}
+
+// ── Responsive Hero ───────────────────────────────────────
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+
+    &::after {
+      display: none; // Pas de barre verticale sur mobile
+    }
+  }
+
+  .hero__right {
+    min-height: 42vw;
+    padding: 2rem;
+  }
+
+  .hero__photo {
+    width: clamp(120px, 36vw, 220px);
+  }
+
+  .hero__left {
+    order: -1; // Photo en premier sur mobile
+    text-align: center;
+    align-items: center;
+    padding: 2rem clamp(1.5rem, 5vw, 3rem) 3rem;
+  }
+
+  .hero__issue::before {
+    display: none;
+  }
+
+  .hero__tagline {
+    max-width: 480px;
+    text-align: center;
+  }
+
+  .hero__title {
+    font-size: clamp(2.2rem, 8vw, 3.5rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__right {
+    min-height: 52vw;
+  }
+
+  .hero__photo {
+    width: clamp(100px, 45vw, 180px);
   }
 }

@@ -1,195 +1,401 @@
-/* =====================================
-   PROFIL
-===================================== */
-.profile {
-  @include gradient_text;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+// ============================================================
+//  PROFIL
+// ============================================================
+.profile-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: auto auto;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
 
-  h2 {
-    font-size: clamp(1.4rem, 4vw, 2rem);
-  }
+.profile-img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  filter: grayscale(0%) contrast(1) sepia(0%);
+  box-shadow: 6px 6px 0 var(--red);
+  transition: filter 0.4s ease;
 
-  img {
-    width: clamp(80px, 20vw, 200px);
-    height: auto;
-  }
-
-  &__description {
-    font-size: clamp(0.85rem, 2.2vw, 1.1rem);
-    max-width: 700px;
-    width: 100%;
+  &:hover {
+    filter: grayscale(25%) contrast(1.05) sepia(8%);
   }
 }
 
-/* =====================================
-   VALUE
-===================================== */
-.value {
+.profile-text {
+  p {
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    color: var(--ink-soft);
+    margin-bottom: 1rem;
+    line-height: 1.85;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // Dernière phrase en italique rouge
+  &__accent {
+    font-family: var(--ff-italic) !important;
+    font-style: italic;
+    font-size: clamp(1rem, 2.2vw, 1.1rem) !important;
+    color: var(--red) !important;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border);
+  }
+}
+
+.profile-pullquote {
+  grid-column: 1 / -1; // Pleine largeur
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-weight: 400;
+  color: var(--ink);
+  border-left: 5px solid var(--red);
+  padding: 1rem 1.5rem 1rem 2rem;
+  background: rgba(192, 57, 43, 0.05);
+  border-radius: 0 3px 3px 0;
+  line-height: 1.4;
+  margin: 0;
+}
+
+@media (max-width: 680px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-img {
+    width: clamp(120px, 40vw, 180px);
+    margin: 0 auto;
+  }
+}
+
+// ============================================================
+//  VALUE BAND — bande rouge pleine largeur
+// ============================================================
+.value-band {
+  background: var(--red);
+  color: var(--white);
+  padding: clamp(3rem, 7vw, 5.5rem) clamp(2rem, 8vw, 7rem);
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  gap: 2rem;
-  min-height: 100vh;
-  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+  gap: clamp(1.2rem, 3vw, 2rem);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
 
-  .btn-group {
-    background-color: #f4972c;
-    border-radius: 50px;
-    padding: 0.5rem;
-    gap: 4px;
-    flex-wrap: wrap;
-    max-width: 100%;
+  // Guillemet décoratif en fond
+  &::before {
+    content: "«";
+    position: absolute;
+    left: 2%;
+    top: -15%;
+    font-family: var(--ff-display);
+    font-size: clamp(10rem, 22vw, 20rem);
+    color: rgba(255, 255, 255, 0.06);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
   }
 
-  .btn-value {
-    padding: 0.5rem clamp(0.8rem, 3vw, 2rem);
-    font-size: clamp(0.85rem, 2vw, 1rem);
-    background-color: transparent;
-    border: none;
-    border-radius: 50px;
-    color: #faead6;
-    font-weight: 500;
-    transition:
-      background-color 0.3s,
-      color 0.3s,
-      transform 0.2s;
-
-    &:hover {
-      background-color: #e84574;
-      opacity: 0.8;
-      color: white;
-      transform: scale(1.03);
-    }
-    &.active {
-      background-color: #e84574;
-      color: white;
-    }
+  &__text {
+    font-family: var(--ff-italic);
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    opacity: 0.9;
+    max-width: 580px;
+    line-height: 1.65;
+    position: relative;
+    z-index: 1;
   }
 
-  .box {
-    background: linear-gradient(45deg, #ef9e42, rgb(245, 217, 189), #e84574);
-    padding: clamp(1.5rem, 4vw, 4rem) clamp(1.5rem, 6vw, 5rem);
-    color: #300461;
-    width: min(90%, 900px);
-    min-height: clamp(120px, 20vh, 300px);
+  &__title {
+    font-family: var(--ff-display);
+    font-size: clamp(2rem, 5.5vw, 3.8rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// Tabs dans la bande rouge
+.tabs-band {
+  display: flex;
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 3px;
+  padding: 4px;
+  gap: 4px;
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tab-band-btn {
+  padding: 0.5rem 1.4rem;
+  font-family: var(--ff-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+
+  &:hover,
+  &.active {
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--white);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.6);
+    outline-offset: 2px;
+  }
+}
+
+// ============================================================
+//  PROJETS
+// ============================================================
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.2rem, 3vw, 2rem);
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.project-card {
+  background: var(--white);
+  border-top: 4px solid var(--ink); // couleur par défaut
+  box-shadow: 0 2px 16px rgba(26, 26, 26, 0.07);
+  border-radius: 0 0 3px 3px;
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 36px rgba(26, 26, 26, 0.13);
+  }
+
+  // Variantes de couleur pour le filet du haut
+  &--accent-red {
+    border-top-color: var(--red);
+  }
+  &--accent-gold {
+    border-top-color: var(--gold);
+  }
+  &--accent-ink {
+    border-top-color: var(--ink);
+  }
+
+  &__img {
+    width: 100%;
+    height: clamp(140px, 22vw, 220px);
+    object-fit: cover;
+    display: block;
+    filter: grayscale(20%);
+    transition: filter 0.35s ease;
+  }
+
+  &:hover &__img {
+    filter: grayscale(0%);
+  }
+
+  &__body {
+    padding: clamp(1rem, 3vw, 1.5rem);
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    border-radius: 1rem;
-    gap: 1rem;
-    text-align: center;
+    flex: 1;
+  }
 
-    h2 {
-      font-size: clamp(1.3rem, 4vw, 2rem);
-    }
-    p {
-      font-size: clamp(0.9rem, 2.5vw, 1.2rem);
-    }
+  &__num {
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.35rem;
+  }
+
+  &__title {
+    font-family: var(--ff-display);
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  &__desc {
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    flex: 1;
+    line-height: 1.6;
   }
 }
 
-/* =====================================
-   CAROUSEL / PROJETS
-===================================== */
-.carousel {
-  width: min(95%, 700px);
+// ============================================================
+//  COMPÉTENCES (SKILLS)
+// ============================================================
+
+.skills-grid[hidden] {
+  display: none !important;
 }
 
-.carousel-inner {
-  padding: clamp(0.5rem, 2vw, 1rem);
+.tabs-row-light {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  width: fit-content;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
 }
 
-.card {
-  box-shadow: 2px 6px 8px 0 rgba(22, 22, 26, 0.18);
+.tab-light-btn {
+  padding: 0.5rem 1.4rem;
+  font-family: var(--ff-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   border: none;
-  background: linear-gradient(45deg, #ef9e42, rgb(245, 217, 189), #e84574);
-  color: #300461;
+  background: var(--white);
+  color: var(--muted);
+  cursor: pointer;
+  border-right: 1px solid var(--border);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 
-  .card-title {
-    font-size: clamp(1rem, 3vw, 1.25rem);
+  &:last-child {
+    border-right: none;
   }
-  .card-text {
-    font-size: clamp(0.85rem, 2.5vw, 1rem);
+
+  &.active {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  &:hover:not(.active) {
+    background: var(--parchment);
+    color: var(--ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: -2px;
   }
 }
 
-.carousel-control-prev,
-.carousel-control-next {
-  background-color: rgba(225, 225, 225, 0.8);
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  top: 50%;
-  transform: translateY(-50%);
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.8rem, 2.5vw, 1.5rem);
+  justify-content: flex-start;
+
+  @media (max-width: 560px) {
+    justify-content: center;
+  }
 }
 
-/* =====================================
-   STACKS & SKILLS
-===================================== */
-#skill {
-  min-height: 100vh;
-  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+.skill-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: clamp(1rem, 3vw, 1.5rem) clamp(1.2rem, 3vw, 2rem);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-bottom: 3px solid var(--ink);
+  border-radius: 2px 2px 0 0;
+  min-width: 80px;
+  transition:
+    border-bottom-color 0.2s ease,
+    transform 0.2s ease;
+  cursor: default;
+
+  &:hover {
+    border-bottom-color: var(--red);
+    transform: translateY(-4px);
+  }
 
   img {
-    max-width: clamp(40px, 12vw, 80px);
+    width: clamp(32px, 7vw, 52px);
     height: auto;
+    flex-shrink: 0;
   }
 
-  .box {
-    flex-wrap: wrap;
-    gap: 1rem;
-    padding: clamp(1.5rem, 4vw, 3rem);
-    justify-content: center;
-  }
-}
-
-/* =====================================
-   PARCOURS
-===================================== */
-.parcours {
-  min-height: 100vh;
-  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
-
-  h2 {
-    font-size: clamp(1.4rem, 4vw, 2rem);
+  span {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
   }
 }
 
-.timeline {
+// ============================================================
+//  PARCOURS — Timeline éditorial
+// ============================================================
+.timeline-ed {
   position: relative;
-  padding-left: clamp(28px, 6vw, 48px);
-  text-align: center;
-  max-width: 600px;
-  width: 100%;
+  padding-left: clamp(28px, 6vw, 52px);
+  max-width: 680px;
 
+  // Trait pointillé vertical
   &::before {
     content: "";
     position: absolute;
-    left: clamp(8px, 2vw, 14px);
-    top: 0;
-    bottom: 0;
+    left: clamp(8px, 2.2vw, 16px);
+    top: 6px;
+    bottom: 6px;
     width: 2px;
-    background: #ef9e42;
-    border-radius: 2px;
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--ink) 0,
+      var(--ink) 6px,
+      transparent 6px,
+      transparent 12px
+    );
   }
 }
 
+// Items de la timeline
 .tl-item {
   position: relative;
-  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  margin-bottom: clamp(1.8rem, 5vw, 3rem);
   opacity: 0;
-  transform: translateX(-100px);
+  transform: translateX(-28px);
   transition:
     opacity 0.5s ease,
     transform 0.6s ease;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 
   &.visible {
     opacity: 1;
@@ -199,96 +405,113 @@
 
 .tl-dot {
   position: absolute;
-  left: clamp(-22px, -5vw, -33px);
-  top: 6px;
-  width: clamp(10px, 2.5vw, 14px);
-  height: clamp(10px, 2.5vw, 14px);
+  left: clamp(-24px, -5.5vw, -40px);
+  top: 4px;
+  width: clamp(12px, 2.5vw, 16px);
+  height: clamp(12px, 2.5vw, 16px);
   border-radius: 50%;
-  background: #ef9e42;
-  border: 2px solid #420048; // couleur de fond du body
-  box-shadow: 0 0 0 2px #ef9e42;
+  background: var(--red);
+  border: 3px solid var(--cream);
+  box-shadow: 0 0 0 2px var(--ink);
+  flex-shrink: 0;
 }
 
 .tl-date {
-  font-size: clamp(1rem, 2.5vw, 1rem);
-  font-weight: 500;
-  color: #ef9e42;
-  margin: 0 0 4px;
-  letter-spacing: 0.04em;
+  font-family: var(--ff-body);
+  font-size: clamp(0.65rem, 1.8vw, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin: 0 0 5px;
 }
 
 .tl-title {
-  font-size: clamp(1.1rem, 3vw, 1.2rem);
+  font-family: var(--ff-display);
+  font-size: clamp(1rem, 2.8vw, 1.15rem);
   font-weight: 700;
-  color: #faead6;
-  margin: 0 0 4px;
+  color: var(--ink);
+  margin: 0 0 5px;
+  line-height: 1.25;
 }
 
 .tl-sub {
-  font-size: clamp(1rem, 2.5vw, 1rem);
-  color: rgba(#faead6, 0.7);
+  font-size: clamp(0.85rem, 2vw, 0.95rem);
+  color: var(--muted);
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .tl-tag {
   display: inline-block;
-  margin-top: 8px;
-  font-size: clamp(0.8rem, 1.8vw, 0.7rem);
+  margin-top: 10px;
+  font-size: clamp(0.62rem, 1.6vw, 0.7rem);
+  font-family: var(--ff-body);
+  font-weight: 700;
+  letter-spacing: 0.07em;
   padding: 3px 10px;
-  border-radius: 20px;
-  background: rgba(#ef9e42, 0.2);
-  color: #ef9e42;
-  font-weight: 500;
+  border-radius: 2px;
+  background: rgba(192, 57, 43, 0.09);
+  color: var(--red);
+  border: 1px solid rgba(192, 57, 43, 0.22);
 }
 
-/* =====================================
-   CONTACT
-===================================== */
+// ============================================================
+//  CONTACT
+// ============================================================
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+
+  @media (max-width: 680px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-info {
+  &__title {
+    font-family: var(--ff-display);
+    font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  &__em {
+    font-style: italic;
+    color: var(--red);
+  }
+
+  &__text {
+    font-family: var(--ff-italic);
+    font-style: italic;
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+    color: var(--ink-soft);
+    margin-bottom: 1.8rem;
+    line-height: 1.7;
+  }
+}
+
+.contact-detail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(0.8rem, 2vw, 0.88rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 0.7rem;
+
+  i {
+    font-size: 1rem;
+    color: var(--red);
+    flex-shrink: 0;
+  }
+}
+
 .contact-form {
-  max-width: 800px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 clamp(0.5rem, 3vw, 2rem);
-}
-
-/* =====================================
-   RESPONSIVE — points de rupture clés
-===================================== */
-@media (max-width: 576px) {
-  .header-content,
-  .header-content2 {
-    min-height: auto;
-    padding: 2rem 1.5rem;
-  }
-
-  .header-content2 {
-    display: none;
-  } // cache le logo sur très petit écran
-
-  #hero {
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .value .box {
-    width: 95%;
-    padding: 1.5rem 1rem;
-  }
-
-  .timeline {
-    padding-left: 28px;
-  }
-
-  .tl-dot {
-    left: -22px;
-  }
-}
-
-@media (max-width: 768px) {
-  .carousel-control-prev,
-  .carousel-control-next {
-    width: 28px;
-    height: 28px;
-  }
+  display: flex;
+  flex-direction: column;
 }

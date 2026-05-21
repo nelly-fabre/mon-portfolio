@@ -3,308 +3,328 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nelly - Développeuse Web Junior</title>
+    <title>Nelly Fabre — Développeuse Web</title>
     <meta
       name="description"
       content="Portfolio de Nelly, développeuse web junior spécialisée en création d'interfaces modernes et performantes."
     />
-    <link rel="stylesheet" href="css/style.min.css" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=EB+Garamond:ital@1&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Icons -->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
     />
+
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script
-      src="https://kit.fontawesome.com/14273d579a.js"
-      crossorigin="anonymous"
-    ></script>
+
+    <!-- Styles compilés -->
+    <link rel="stylesheet" href="css/style.min.css" />
   </head>
 
-  <body class="overflow-x-hidden">
-    <header>
-      <!-- ==================================
-      --------------NAVBAR-------------------
-      ======================================= -->
-      <nav
-        class="navbar navbar-expand-lg bg-body-tertiary justify-content-center px-3 fixed-top"
-      >
-        <div class="container-fluid text-light">
-          <a class="navbar-brand" href="#hero"
-            ><img
-              src="/img/logo.png"
-              alt="Logo"
-              width="30"
-              height="24"
-              class="d-inline-block align-text-center my-auto"
-            />
-            <img
-              src="/img/logo_name.png"
-              alt="Logo"
-              width="auto"
-              height="18"
-              class="img_name d-inline-block align-text-center my-auto ms-3"
-            />
-          </a>
-          <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNavAltMarkup"
-            aria-controls="navbarNavAltMarkup"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span class="bi bi-list text-black"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-            <div class="navbar-nav ms-auto">
-              <a class="nav-link fw-bold" aria-current="page" href="#profile"
-                >Profil</a
-              >
-              <a class="nav-link fw-bold" href="#project">Projets</a>
-              <a class="nav-link fw-bold" href="#skill">Compétences</a>
-              <a class="nav-link fw-bold" href="#contact">Contact</a>
-            </div>
-          </div>
-        </div>
-      </nav>
+  <body>
+    <!-- ══════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════ -->
+    <nav class="navbar" id="mainNav">
+      <a class="navbar__brand" href="#hero">
+        <img src="/img/logo.png" alt="Logo NF" class="navbar__logo" />
+        <img
+          src="/img/logo_name.png"
+          alt="Nelly Fabre"
+          class="navbar__logo-name"
+        />
+        <span class="navbar__tagline">Développeuse Web Junior</span>
+      </a>
 
-      <!-- ==================================
-      -----------------HERO------------------
-      ======================================= -->
-      <div class="row vh-100 align-items-center mx-0s" id="hero">
-        <div
-          class="header-content d-flex flex-column justify-content-between align-items-start text-start col ms-5 ps-5"
-        >
-          <div class="mb-md-3">
-            <h1 class="fw-bold">Développeuse Web <br />et Web Mobile Junior</h1>
-            <div class="badge bg-success rounded-5">Disponible</div>
-          </div>
-          <p class="fst-italic h4 my-md-4">
-            Je concois et développe des expériences web performantes et
-            intuitives
-          </p>
-          <!-- <button class="btn btn-primary rounded-4 mt-3" type="button"> -->
-          <a href="#contact" class="btn btn-primary rounded-4 mt-3"
-            >Contactez moi →</a
-          >
-          <!-- </button> -->
+      <button
+        class="navbar__burger"
+        id="navBurger"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+
+      <ul class="navbar__links" id="navLinks" role="list">
+        <li><a href="#profile">Profil</a></li>
+        <li><a href="#project">Projets</a></li>
+        <li><a href="#skill">Compétences</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- ══════════════════════════════════════
+       HERO — couverture magazine
+  ══════════════════════════════════════ -->
+    <section class="hero" id="hero">
+      <div class="hero__left">
+        <p class="hero__issue">Bordeaux</p>
+
+        <h1 class="hero__title">
+          Développeuse<br />
+          Web <em>&amp;</em><br />
+          Mobile
+        </h1>
+
+        <div class="hero__rule" aria-hidden="true"></div>
+
+        <p class="hero__tagline">
+          Je conçois et développe des expériences web performantes et
+          intuitives.
+        </p>
+
+        <div class="hero__badge">
+          <span class="hero__dot" aria-hidden="true"></span>
+          Disponible pour missions
         </div>
-        <div
-          class="header-content2 col-12 col-lg-6 d-flex flex-column justify-content-between align-items-center text-center col p-5"
-        >
-          <div class="logo-big rounded-circle">
-            <img src="/img/logo.png" alt="logo-nf" />
-          </div>
-        </div>
+
+        <a href="#contact" class="btn-editorial">
+          Me contacter <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
       </div>
-    </header>
 
-    <!-- ==================================
-      -----------------MAIN------------------
-      ======================================= -->
-    <main>
-      <!-- ==================================
-      -----------------PROFIL------------------
-      ======================================= -->
-      <section
-        class="container profile vh-100 d-flex flex-column justify-content-center align-items-center text-center px-5 py-5"
-        id="profile"
-      >
-        <h2>Faisons connaissance :)</h2>
+      <div class="hero__right">
+        <span class="hero__bg-number" aria-hidden="true">NF</span>
         <img
           src="/img/profil.webp"
-          alt="photo_de_nelly"
-          class="img-fluid rounded-3 my-4"
-          height="auto"
+          alt="Photo de Nelly Fabre"
+          class="hero__photo"
         />
-        <div class="profile__description col-10">
-          <p class="fw-bold">
-            20 ans dans le commerce, des centaines de clients, des dizaines de
-            collègues, des milliers de décisions à prendre vite et bien. J'ai
-            adoré ça — et puis j'ai voulu autre chose.
-          </p>
+        <div class="hero__caption">
+          <strong>Nelly Fabre</strong>
+          Développeuse Web Junior · Bordeaux
+        </div>
+      </div>
+    </section>
 
-          <p class="fw-bold">
-            Aujourd'hui, je construis des interfaces qui ont du sens, des
-            applications qui répondent à de vrais besoins. Parce que j'ai été de
-            l'autre côté du comptoir, je sais ce que "facile à utiliser" veut
-            vraiment dire.
-          </p>
-          <p class="fw-bold">
-            La preuve concrète que se réinventer, c'est possible.
-          </p>
+    <!-- ══════════════════════════════════════
+       MAIN
+  ══════════════════════════════════════ -->
+    <main>
+      <!-- ─── PROFIL ─── -->
+      <section class="section" id="profile">
+        <p class="section__eyebrow">À propos</p>
+        <h2 class="section__title">Faisons connaissance</h2>
+
+        <div class="profile-layout">
+          <img
+            src="/img/Photo profil.png"
+            alt="Portrait de Nelly Fabre"
+            class="profile-img fade-up"
+          />
+
+          <div class="profile-text fade-up">
+            <p>
+              20 ans dans le commerce, des centaines de clients, des dizaines de
+              collègues, des milliers de décisions à prendre vite et bien. J'ai
+              adoré ça — et puis j'ai voulu autre chose.
+            </p>
+            <p>
+              Aujourd'hui, je construis des interfaces qui ont du sens, des
+              applications qui répondent à de vrais besoins.
+            </p>
+            <p class="profile-text__accent">
+              La preuve concrète que se réinventer, c'est possible.
+            </p>
+          </div>
+
+          <blockquote class="profile-pullquote fade-up">
+            « Parce que j'ai été de l'autre côté du comptoir, je sais ce que
+            "facile à utiliser" veut vraiment dire. »
+          </blockquote>
         </div>
       </section>
 
-      <!-- ==================================
-      -----------------VALUE------------------
-      ======================================= -->
-
-      <section
-        class="container value vh-100 d-flex flex-column justify-content-center align-items-center gap-5 px-5"
-      >
-        <div
-          class="btn-group mt-5 mb-5"
-          role="group"
-          aria-label="Basic example"
-        >
-          <button class="btn btn-value rounded-5 active" type="button">
+      <!-- ─── VALUE ─── -->
+      <div class="value-band">
+        <div class="tabs-band" role="group" aria-label="Ce que je propose">
+          <button
+            class="tab-band-btn active"
+            type="button"
+            data-value="propose"
+          >
             Je propose
           </button>
-          <button class="btn btn-value rounded-5" type="button">
+          <button class="tab-band-btn" type="button" data-value="recherche">
             Je recherche
           </button>
         </div>
+        <p class="value-band__text" id="value-text">
+          Un projet à développer ou une mission freelance ? Discutons de vos
+          besoins.
+        </p>
+        <h2 class="value-band__title" id="value-title">Créons ensemble</h2>
+        <a
+          href="#contact"
+          class="btn-editorial btn-editorial--light"
+          id="value-btn"
+        >
+          Prendre contact <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
 
-        <div class="box rounded-4 text-center">
-          <p class="lead fw-bold fs-4">
-            Un projet à développer ou une mission freelance ? Discutons de vos
-            besoins
-          </p>
-          <h2>Créons ensemble</h2>
+      <!-- ─── PROJETS ─── -->
+      <section class="section" id="project">
+        <p class="section__eyebrow">Portfolio</p>
+        <h2 class="section__title">Mes projets</h2>
+
+        <div class="projects-grid">
+          <article class="project-card project-card--accent-red fade-up">
+            <img
+              src="/img/pizzeria.png"
+              alt="Aperçu du projet 1"
+              class="project-card__img"
+            />
+            <div class="project-card__body">
+              <p class="project-card__num">Projet № 01</p>
+              <h3 class="project-card__title">Pizzeria</h3>
+              <p class="project-card__desc">
+                Réalis ation d'un site vitrine pour une pizzeria
+              </p>
+              <a href="#" class="btn-editorial btn-editorial--sm"
+                >En savoir + <i class="bi bi-arrow-right" aria-hidden="true"></i
+              ></a>
+            </div>
+          </article>
+
+          <article class="project-card project-card--accent-gold fade-up">
+            <img
+              src="/img/portfolio.png"
+              alt="Aperçu du projet 2"
+              class="project-card__img"
+            />
+            <div class="project-card__body">
+              <p class="project-card__num">Projet № 02</p>
+              <h3 class="project-card__title">Portfolio</h3>
+              <p class="project-card__desc">Réalisation de ce portfolio</p>
+              <a href="#" class="btn-editorial btn-editorial--sm"
+                >En savoir + <i class="bi bi-arrow-right" aria-hidden="true"></i
+              ></a>
+            </div>
+          </article>
+
+          <article class="project-card project-card--accent-ink fade-up">
+            <img
+              src="/img/projet3.png"
+              alt="Aperçu du projet 3"
+              class="project-card__img"
+            />
+            <div class="project-card__body">
+              <p class="project-card__num">Projet № 03</p>
+              <h3 class="project-card__title">Projet 3</h3>
+              <p class="project-card__desc">Description du projet 3</p>
+              <a href="#" class="btn-editorial btn-editorial--sm"
+                >En savoir + <i class="bi bi-arrow-right" aria-hidden="true"></i
+              ></a>
+            </div>
+          </article>
         </div>
       </section>
 
-      <!-- =====================================
-      -----------------PROJETS----------------
-      ======================================= -->
+      <!-- ─── COMPÉTENCES ─── -->
+      <div class="section-alt" id="skill">
+        <div class="section">
+          <p class="section__eyebrow">Expertise</p>
+          <h2 class="section__title">Mes compétences</h2>
 
-      <section
-        class="container value vh-100 d-flex flex-column justify-content-center align-items-center gap-5 px-5"
-        id="project"
-      >
-        <h2>Mes projets</h2>
-        <div
-          id="carouselExampleControls"
-          class="carousel slide w-100"
-          data-bs-ride="carousel"
-        >
-          <div class="carousel-inner">
-            <div class="carousel-item active">
-              <div class="card mx-auto" style="max-width: 600px">
-                <img
-                  src="/img/projet1.png"
-                  class="card-img-top rounded-3"
-                  alt="projet 1"
-                />
-                <div class="card-body text-center">
-                  <h5 class="card-title">Projet 1</h5>
-                  <p class="card-text">Description du projet 1</p>
-                  <a href="#" class="btn btn-primary">En savoir +</a>
-                </div>
-              </div>
+          <div
+            class="tabs-row-light"
+            role="group"
+            aria-label="Type de compétences"
+          >
+            <button
+              class="tab-light-btn active"
+              type="button"
+              data-tab="stacks"
+            >
+              Stacks
+            </button>
+            <button class="tab-light-btn" type="button" data-tab="softskills">
+              Soft Skills
+            </button>
+          </div>
+
+          <!-- Panneau Stacks -->
+          <div class="skills-grid" id="panel-stacks">
+            <div class="skill-item fade-up">
+              <img src="/img/html.svg" alt="HTML" />
+              <span>HTML</span>
             </div>
-            <div class="carousel-item">
-              <div class="card mx-auto" style="max-width: 600px">
-                <img
-                  src="/img/projet2.png"
-                  class="card-img-top rounded-3"
-                  alt="projet 2"
-                />
-                <div class="card-body text-center">
-                  <h5 class="card-title">Projet 2</h5>
-                  <p class="card-text">Description du projet 2</p>
-                  <a href="#" class="btn btn-primary">En savoir +</a>
-                </div>
-              </div>
+            <div class="skill-item fade-up">
+              <img src="/img/css.svg" alt="CSS" />
+              <span>CSS</span>
             </div>
-            <div class="carousel-item">
-              <div class="card mx-auto" style="max-width: 600px">
-                <img
-                  src="/img/projet3.png"
-                  class="card-img-top rounded-3"
-                  alt="projet 3"
-                />
-                <div class="card-body text-center">
-                  <h5 class="card-title">Projet 3</h5>
-                  <p class="card-text">Description du projet 3</p>
-                  <a href="#" class="btn btn-primary">En savoir +</a>
-                </div>
-              </div>
+            <div class="skill-item fade-up">
+              <img src="/img/javascript.svg" alt="JavaScript" />
+              <span>JavaScript</span>
+            </div>
+            <div class="skill-item fade-up">
+              <img src="/img/figma.svg" alt="Figma" />
+              <span>Figma</span>
+            </div>
+            <div class="skill-item fade-up">
+              <img src="/img/php-48.png" alt="PHP" />
+              <span>PHP</span>
+            </div>
+            <div class="skill-item fade-up">
+              <img src="/img/bootstrap.svg" alt="HTML" />
+              <span>Bootstrap</span>
+            </div>
+            <div class="skill-item fade-up">
+              <img src="/img/tailwind.svg" alt="HTML" />
+              <span>Tailwind</span>
+            </div>
+            <div class="skill-item fade-up">
+              <img src="/img/wordpress.svg" alt="HTML" />
+              <span>Wordpress</span>
             </div>
           </div>
 
-          <button
-            class="carousel-control-prev"
-            type="button"
-            data-bs-target="#carouselExampleControls"
-            data-bs-slide="prev"
-          >
-            <span class="carousel-control-prev-icon"></span>
-            <span class="visually-hidden">Précédent</span>
-          </button>
-          <button
-            class="carousel-control-next"
-            type="button"
-            data-bs-target="#carouselExampleControls"
-            data-bs-slide="next"
-          >
-            <span class="carousel-control-next-icon"></span>
-            <span class="visually-hidden">Suivant</span>
-          </button>
+          <!-- Panneau Soft Skills -->
+          <div class="skills-grid" id="panel-softskills" hidden>
+            <div class="skill-item fade-up">
+              <img src="/img/idée.svg" alt="Créativité" />
+              <span>Créativité</span>
+            </div>
+            <div class="skill-item fade-up">
+              <img src="/img/teamwork.svg" alt="Travail d'équipe" />
+              <span>Équipe</span>
+            </div>
+            <div class="skill-item fade-up">
+              <img src="/img/communication.svg" alt="Communication" />
+              <span>Communication</span>
+            </div>
+            <div class="skill-item fade-up">
+              <img src="/img/puzzl.svg" alt="Résolution de problèmes" />
+              <span>Résolution</span>
+            </div>
+            <div class="skill-item fade-up">
+              <img src="/img/passion.svg" alt="Adaptabilité" />
+              <span>Adaptabilité</span>
+            </div>
+          </div>
         </div>
-      </section>
+      </div>
 
-      <!-- =====================================
-      -------------STACKS & SKILLS--------------
-      ======================================= -->
+      <!-- ─── PARCOURS ─── -->
+      <section class="section" id="parcours">
+        <p class="section__eyebrow">Trajectoire</p>
+        <h2 class="section__title">Mon parcours</h2>
 
-      <section
-        class="container value vh-100 d-flex flex-column justify-content-center align-items-center gap-5 px-5"
-        id="skill"
-      >
-        <h2>Mes compétences</h2>
-        <div class="btn-group mt-5" role="group" aria-label="Basic example">
-          <button class="btn btn-value rounded-5 active" type="button">
-            Stacks
-          </button>
-          <button class="btn btn-value rounded-5" type="button">
-            Soft Skills
-          </button>
-        </div>
-
-        <div
-          class="stacks box rounded-4 text-center d-inline-block flex-wrap justify-content-between"
-        >
-          <img src="/img/html.svg" alt="html" class="mx-5" />
-          <img src="/img/css.svg" alt="css" class="mx-5" />
-          <img src="/img/javascript.svg" alt="js" class="mx-5" />
-          <img src="/img/figma.svg" alt="figma" class="mx-5" />
-          <img src="/img/php-48.png" alt="php" class="mx-5" />
-        </div>
-
-        <!-- 2ème card -->
-
-        <!--  <div
-          class="skills box rounded-4 text-center d-inline-block flex-wrap justify-content-between"
-        >
-          <img src="/img/idée.svg" alt="idee" class="mx-5" />
-          <img src="/img/puzzl.svg" alt="puzzle" class="mx-5" />
-          <img src="/img/teamwork.svg" alt="teamwork" class="mx-5" />
-          <img src="/img/communication.svg" alt="communication" class="mx-5" />
-          <img src="/img/passion.svg" alt="passion" class="mx-5" />
-        </div> -->
-      </section>
-
-      <!-- ==================================
-      -----------------PARCOURS---------------
-      ======================================= -->
-      <section
-        class="container parcours vh-100 d-flex flex-column justify-content-center align-items-center text-center py-5"
-        id="parcours"
-      >
-        <h2 class="mb-5">Mon parcours</h2>
-
-        <div class="timeline">
+        <div class="timeline-ed">
           <div class="tl-item">
-            <span class="tl-dot"></span>
+            <span class="tl-dot" aria-hidden="true"></span>
             <p class="tl-date">2026 – En cours</p>
             <p class="tl-title">AFPA — Développeuse Web &amp; Web Mobile</p>
             <p class="tl-sub">
@@ -314,8 +334,8 @@
           </div>
 
           <div class="tl-item">
-            <span class="tl-dot"></span>
-            <p class="tl-date">2008 - 2025</p>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-date">2008 – 2025</p>
             <p class="tl-title">Parcours Commerce</p>
             <p class="tl-sub">
               20 ans d'expérience terrain, management, relation client
@@ -324,103 +344,99 @@
           </div>
 
           <div class="tl-item">
-            <span class="tl-dot"></span>
+            <span class="tl-dot" aria-hidden="true"></span>
             <p class="tl-date">2005</p>
             <p class="tl-title">ISEG</p>
             <p class="tl-sub">Licence de Finance</p>
           </div>
         </div>
       </section>
-      <!-- =====================================
-      ---------------CONTACT----------------
-      ======================================= -->
 
-      <section
-        class="container contact vh-100 text-center d-flex flex-column justify-content-center align-items-center"
-        id="contact"
-      >
-        <h2 class="my-5">Contact</h2>
+      <!-- ─── CONTACT ─── -->
+      <div class="section-alt" id="contact">
+        <div class="section">
+          <p class="section__eyebrow">Parlons-nous</p>
+          <h2 class="section__title">Contact</h2>
 
-        <div class="contact-form">
-          <form
-            class="row g-4 justify-content-center"
-            action="/contact-form"
-            method="post"
-          >
-            <div
-              class="contact-left col-10 col-md-5 d-flex flex-column gap-3 text-start"
+          <div class="contact-layout">
+            <div class="contact-info fade-up">
+              <h3 class="contact-info__title">
+                Travaillons<br />
+                <em class="contact-info__em">ensemble.</em>
+              </h3>
+              <p class="contact-info__text">
+                Une idée, un projet, une opportunité ? Je suis disponible pour
+                des missions freelance et des collaborations.
+              </p>
+              <div class="contact-detail">
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                Bordeaux, France
+              </div>
+              <div class="contact-detail">
+                <i class="bi bi-globe" aria-hidden="true"></i>
+                nelly-fabre.fr
+              </div>
+            </div>
+
+            <form
+              class="contact-form fade-up"
+              action="/contact-form"
+              method="post"
+              novalidate
             >
-              <div class="field">
-                <label for="name" class="form-label">Nom</label>
+              <div class="field-group">
+                <label for="name" class="field-label">Nom</label>
                 <input
                   type="text"
                   id="name"
                   name="user_name"
-                  class="form-control rounded-3"
+                  class="field-input"
+                  placeholder="Votre nom"
+                  required
                 />
               </div>
-              <div>
-                <label for="mail" class="form-label">E-mail</label>
-                <div class="input-group">
-                  <input
-                    type="email"
-                    id="mail"
-                    name="user_mail"
-                    class="form-control rounded-3"
-                  />
-                  <!-- <span class="input-group-text">@</span> -->
-                </div>
+              <div class="field-group">
+                <label for="mail" class="field-label">E-mail</label>
+                <input
+                  type="email"
+                  id="mail"
+                  name="user_mail"
+                  class="field-input"
+                  placeholder="votre@email.fr"
+                  required
+                />
               </div>
-            </div>
-
-            <div class="contact-right col-10 col-md-6 text-start">
-              <label for="msg" class="form-label">Message</label>
-              <textarea
-                id="msg"
-                name="user_message"
-                class="form-control rounded-3"
-                rows="5"
-              ></textarea>
-            </div>
-
-            <div class="col-8 text-center">
-              <button type="submit" class="btn btn-primary rounded-4 mt-5 px-5">
-                Envoyer →
+              <div class="field-group">
+                <label for="msg" class="field-label">Message</label>
+                <textarea
+                  id="msg"
+                  name="user_message"
+                  class="field-input field-textarea"
+                  rows="5"
+                  placeholder="Votre message..."
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn-editorial">
+                Envoyer <i class="bi bi-send" aria-hidden="true"></i>
               </button>
-            </div>
-          </form>
+            </form>
+          </div>
         </div>
-      </section>
+      </div>
     </main>
-    <footer class="flex mx-5">
-      <p class="d-inline">Tout droits reservés</p>
-      <p class="d-inline float-end">@nelly-fabre.fr</p>
+
+    <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+    <footer class="site-footer">
+      <span>© 2026 · Tous droits réservés</span>
+      <span>@nelly-fabre.fr</span>
     </footer>
-    <script>
-      // Timeline — rejoue à chaque passage dans le viewport
-      const tlItems = document.querySelectorAll(".tl-item");
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              // Délai échelonné pour chaque item
-              const index = [...tlItems].indexOf(entry.target);
-              setTimeout(() => {
-                entry.target.classList.add("visible");
-              }, index * 150);
-            } else {
-              // Retire la classe quand l'élément quitte le viewport → reset pour la prochaine fois
-              entry.target.classList.remove("visible");
-            }
-          });
-        },
-        {
-          threshold: 0.2,
-        },
-      );
-
-      tlItems.forEach((item) => observer.observe(item));
-    </script>
+    <!-- ══════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════ -->
+    <script src="/js/script.js"></script>
   </body>
 </html>
